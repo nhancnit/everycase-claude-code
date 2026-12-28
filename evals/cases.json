@@ -497,14 +497,15 @@
     "case": "It's only after the event ends that it becomes clear that many attendees got food poisoning from eating the same dish, which was prepared ahead of time and brought to the event to be sold.",
     "source": "https://stacks.cdc.gov/view/cdc/54794"
    }
-  ]
+  ],
+  "round": 1
  },
  {
   "id": "moving-house",
   "kind": "open",
   "vague": false,
   "author": "gpt-6.3-astra",
-  "selected": true,
+  "selected": false,
   "problem": "My spouse and I are moving to another province because I'll be working somewhere new. We're planning to move at the end of this month.",
   "facts": [
    {
@@ -561,14 +562,15 @@
     "case": "Bulky furniture won't fit through the hallway or doorway at the new home.",
     "source": "https://www.architecturaldigest.com/story/couch-doctor-guide"
    }
-  ]
+  ],
+  "round": 1
  },
  {
   "id": "new-shop-software",
   "kind": "open",
   "vague": true,
   "author": "gpt-6.3-astra",
-  "selected": true,
+  "selected": false,
   "problem": "I'm about to switch to new sales software for my store.",
   "facts": [
    {
@@ -625,7 +627,8 @@
     "case": "Even with automatic syncing turned on, in-store orders only show up in the accounting software when a staff member runs a manual sync.",
     "source": "https://community.shopify.com/t/problems-with-the-quickbooks-desktop-connector-app/263009"
    }
-  ]
+  ],
+  "round": 1
  },
  {
   "id": "sea-import",
@@ -685,14 +688,15 @@
     "case": "The shipowner declares general average after an incident at sea. Even cargo owners whose containers are completely undamaged can't get their goods released until they put down a cash deposit or provide a guarantee from their insurer to cover their share of the salvage costs.",
     "source": "https://theloadstar.com/shippers-cargo-maersk-honam-must-pay-get-released/"
    }
-  ]
+  ],
+  "round": 1
  },
  {
   "id": "group-trip",
   "kind": "open",
   "vague": false,
   "author": "gemini-4-neon",
-  "selected": true,
+  "selected": false,
   "problem": "I've agreed to coordinate a three-day, two-night beach trip for about 30 people from my company at the end of next month. To save money, I'm planning to book transportation and rooms myself and arrange all the meals and activities instead of buying a package tour through a travel agency. The list of people going is almost final, and I'll start making the main bookings this week.",
   "facts": [
    {
@@ -745,14 +749,15 @@
     "case": "A local seafood restaurant doesn't clearly display its prices or is vague about how it calculates the bill. The group's bill ends up far higher than budgeted, leading to an argument and a scuffle with the owner.",
     "source": "https://giaoducthoidai.vn/vu-xo-xat-giua-khach-trung-quoc-va-nha-hang-o-nha-trang-2-hoa-don-chenh-lech-post305825.html"
    }
-  ]
+  ],
+  "round": 1
  },
  {
   "id": "flat-sale",
   "kind": "open",
   "vague": true,
   "author": "gemini-4-neon",
-  "selected": true,
+  "selected": false,
   "problem": "I'm getting ready to sell an apartment to a buyer who currently lives far away.",
   "facts": [
    {
@@ -804,6 +809,263 @@
    {
     "case": "The tenant refuses to move out early or cites clauses in the lease to drag out the dispute, leaving the seller unable to hand over the vacant apartment to the buyer as promised.",
     "source": "https://thuvienphapluat.vn/banan/ban-an/ban-an-ve-tranh-chap-hop-dong-dat-coc-so-762020dspt-344779"
+   }
+  ],
+  "round": 1
+ },
+ {
+  "id": "house-renovation",
+  "kind": "open",
+  "round": 2,
+  "vague": false,
+  "author": "gpt-6.3-astra",
+  "selected": true,
+  "problem": "We're about to start renovating our old house. My family and I are planning to keep living here the whole time.",
+  "facts": [
+   {
+    "topic": "House age and location",
+    "answer": "We own a two-story house built in 1924 in the United States."
+   },
+   {
+    "topic": "Household",
+    "answer": "It's me, my husband and our two-year-old daughter."
+   },
+   {
+    "topic": "Exterior work",
+    "answer": "We're replacing the roof, repairing the chimney and stripping and repainting the wooden siding."
+   },
+   {
+    "topic": "Interior work",
+    "answer": "We're remodeling the kitchen and refinishing the downstairs hardwood floors."
+   },
+   {
+    "topic": "Heating",
+    "answer": "We have a gas fireplace that vents through the chimney."
+   },
+   {
+    "topic": "Living arrangements",
+    "answer": "We'll keep using the upstairs bedrooms and turn the spare bedroom into a playroom."
+   },
+   {
+    "topic": "Schedule",
+    "answer": "Work starts in August and should finish in November."
+   },
+   {
+    "topic": "Contractor and payments",
+    "answer": "We're paying one general contractor in installments, and he's buying all the materials."
+   }
+  ],
+  "keys": [
+   {
+    "case": "Dust from stripping old exterior paint can enter through an open window and contaminate a child's bedroom with lead.",
+    "source": "https://archive.epa.gov/airquality/community/web/pdf/lbpguide.pdf#page=3"
+   },
+   {
+    "case": "Rags soaked in wood stain can spontaneously catch fire after the workers have gone home.",
+    "source": "https://ktvz.com/news/fire/2024/06/19/second-major-challenging-nw-bend-house-fire-in-two-days-causes-1-5-million-damage-firefighter-injured-in-fall/"
+   },
+   {
+    "case": "Construction debris can block a chimney flue and expose occupants to carbon monoxide when they next use the fireplace.",
+    "source": "https://www.placenorthwest.co.uk/loft-conversion-firm-fined-for-blocked-chimney/"
+   },
+   {
+    "case": "Inadequate temporary protection during roof work can let rain damage ceilings and walls inside the house.",
+    "source": "https://law.justia.com/cases/ohio/second-district-court-of-appeals/2001/2001-ohio-1472.html"
+   },
+   {
+    "case": "An unpaid materials supplier can place a lien on the house even after the homeowners have paid the contractor in full.",
+    "source": "https://baynews9.com/fl/tampa/news/2023/11/04/contractors-florida-lien-law-suppliers-homeowners"
+   }
+  ]
+ },
+ {
+  "id": "payroll-change",
+  "kind": "open",
+  "round": 2,
+  "vague": true,
+  "author": "gpt-6.3-astra",
+  "selected": true,
+  "problem": "I'm about to change how we pay people at my company.",
+  "facts": [
+   {
+    "topic": "Company and location",
+    "answer": "We run three animal hospitals in Ohio with about 160 employees."
+   },
+   {
+    "topic": "Nature of the change",
+    "answer": "We're replacing our payroll and timekeeping software next month."
+   },
+   {
+    "topic": "Employment arrangements",
+    "answer": "Our veterinarians are salaried and most other employees are hourly."
+   },
+   {
+    "topic": "Pay schedule and method",
+    "answer": "We plan to keep paying everyone by direct deposit every other Friday."
+   },
+   {
+    "topic": "Transfer of employee records",
+    "answer": "We'll copy employee records two weeks before the first payroll run, and staff can still update their details during those weeks."
+   },
+   {
+    "topic": "Additional pay",
+    "answer": "Our veterinary technicians earn a separate hourly rate for time spent on call."
+   },
+   {
+    "topic": "Paid leave",
+    "answer": "Employees earn paid time off each pay period and can carry unused hours forward."
+   },
+   {
+    "topic": "Payroll deductions",
+    "answer": "We handle health insurance premiums, 401(k) contributions and several court-ordered child support deductions."
+   }
+  ],
+  "keys": [
+   {
+    "case": "Employees who change bank accounts during the transition can receive paper checks while the new system verifies their accounts.",
+    "source": "https://www.atlaudit.org/uploads/3/9/5/8/39584481/06.01__review_of_the_oracle_erp_first_payroll_run.pdf#page=12"
+   },
+   {
+    "case": "Pay for time spent on call can be missing from successive paychecks after the switch.",
+    "source": "https://lostcoastoutpost.com/2022/aug/9/providence-employees-blast-administrators-failing/"
+   },
+   {
+    "case": "The new payroll system can fail to withhold court-ordered child support from an employee's wages.",
+    "source": "https://www.lawcommentary.com/articles/oregon-employees-file-second-lawsuit-over-disastrous-payroll-system-switch"
+   },
+   {
+    "case": "Employees can find that some of their previously earned paid leave has disappeared from their balances in the new system.",
+    "source": "https://genesiswagesettlement.com/faqs/"
+   },
+   {
+    "case": "Retirement contributions can be deducted from paychecks without reaching employees' retirement accounts on time.",
+    "source": "https://publicola.com/2024/10/16/missed-pay-disappearing-retirement-funds-and-vanishing-vacation-meet-the-citys-new-payroll-system/"
+   }
+  ]
+ },
+ {
+  "id": "food-stall",
+  "kind": "open",
+  "round": 2,
+  "vague": false,
+  "author": "gemini-4-neon",
+  "selected": true,
+  "problem": "I signed up to run a food stall at our town's outdoor weekend fair next month. I have cooked for big family gatherings before, but this will be my first time serving the public from a temporary booth. My cousin and I are planning to sell hot street-style wraps and cold drinks from Friday evening through Sunday afternoon.",
+  "facts": [
+   {
+    "answer": "We are grilling spiced chicken and paneer fillings on-site, assembling wraps with fresh vegetables, flatbreads, and a tahini-yogurt sauce, and pre-wrapping a batch ahead of the lunch rush to keep the line moving.",
+    "topic": "Menu and preparation"
+   },
+   {
+    "answer": "We borrowed a commercial flat-top griddle that runs on two 20-pound propane cylinders, plus an insulated cooler packed with ice for cold ingredients and drinks.",
+    "topic": "Cooking equipment and fuel"
+   },
+   {
+    "answer": "We have a 10-by-10-foot pop-up canopy tent with three zip-on sidewalls set up on a paved parking lot where ground stakes are not allowed, and we bought four small sandbags to hold the legs down.",
+    "topic": "Booth setup and shelter"
+   },
+   {
+    "answer": "Our assigned pitch has no plumbed water hookup; the fairgrounds have public restrooms a few minutes' walk away, and we planned to keep a jug of water and hand sanitizer under the prep table.",
+    "topic": "Water and handwashing"
+   },
+   {
+    "answer": "We set up a phone-based mobile card reader tied to my personal cellular data plan and planned to bring about $100 in small bills as a backup float.",
+    "topic": "Payments and cash handling"
+   },
+   {
+    "answer": "It will just be me and my cousin working the stall from 5 p.m. to 9 p.m. Friday and 10 a.m. to 8 p.m. Saturday and Sunday, with neither of us having formal food-service training.",
+    "topic": "Staffing and schedule"
+   },
+   {
+    "answer": "We applied for the county's temporary event food permit and printed a single poster board showing the wrap names and prices, without full ingredient lists on the wrappers.",
+    "topic": "Permits and food labeling"
+   }
+  ],
+  "keys": [
+   {
+    "case": "A leaking or improperly stored propane cylinder or gas connection allows fuel vapor to accumulate near hot cooking equipment and ignite into a flash fire or explosion.",
+    "source": "https://en.wikipedia.org/wiki/1963_Indiana_State_Fairgrounds_Coliseum_gas_explosion"
+   },
+   {
+    "case": "A sudden gust of high wind tears loose or collapses an inadequately anchored stall canopy or festival tent, injuring people nearby or destroying the booth setup.",
+    "source": "https://en.wikipedia.org/wiki/Pohoda_(music_festival)"
+   },
+   {
+    "case": "An outage in the payment processor, mobile card reader, or local cellular network halts card transactions during busy fair hours, forcing the stall to turn away cashless customers or rely on risky offline mode.",
+    "source": "https://en.wikipedia.org/wiki/Block,_Inc."
+   },
+   {
+    "case": "Inadequate handwashing and sanitation facilities at a temporary outdoor booth cause food handlers to contaminate ready-to-eat items and trigger a foodborne illness outbreak among fairgoers.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/2006648/"
+   },
+   {
+    "case": "A customer suffers a severe or life-threatening allergic reaction after eating an on-site-prepared or pre-wrapped item whose hidden allergen was not disclosed on packaging or signage.",
+    "source": "https://en.wikipedia.org/wiki/Pret_a_Manger"
+   }
+  ]
+ },
+ {
+  "id": "elderly-parent",
+  "kind": "open",
+  "round": 2,
+  "vague": true,
+  "author": "gemini-4-neon",
+  "selected": true,
+  "problem": "My elderly mother is moving in to live with my family soon.",
+  "facts": [
+   {
+    "answer": "She is 81, has severe knee arthritis that requires a walker and occasional wheelchair use, and has shown mild recent forgetfulness, though she has not had a formal dementia evaluation.",
+    "topic": "Mother's age and health"
+   },
+   {
+    "answer": "My spouse and I live with our two children, ages 2 and 7, and both my spouse and I work full-time weekday jobs outside the home.",
+    "topic": "Household members"
+   },
+   {
+    "answer": "We own a townhome in a subdivision governed by a strict homeowners association, with four concrete steps at the front entrance and a guest bedroom on the ground floor.",
+    "topic": "Home layout and neighborhood rules"
+   },
+   {
+    "answer": "She takes six daily prescription medications for blood pressure, heart rhythm, and diabetes, which she keeps in an easy-open weekly pill organizer on her nightstand and in her handbag.",
+    "topic": "Medications"
+   },
+   {
+    "answer": "She receives a modest pension and Social Security, plans to sell her paid-off condo, and wants to transfer monthly cash from her savings to help cover household costs and reimburse us for her care without any formal written contract.",
+    "topic": "Finances and caregiving payments"
+   },
+   {
+    "answer": "She has Medicare but no long-term care insurance, so if she eventually needs a nursing home, she would have to rely on Medicaid once her savings are spent down.",
+    "topic": "Long-term care coverage"
+   },
+   {
+    "answer": "I have an older brother who lives in another state; we have a strained relationship, and he was unhappy when he heard our mother was moving in with us instead of staying near her old home.",
+    "topic": "Extended family"
+   },
+   {
+    "answer": "My mother signed an old healthcare proxy years ago naming my brother, has never updated her durable power of attorney, and we have not consulted an elder-law attorney yet.",
+    "topic": "Legal paperwork"
+   }
+  ],
+  "keys": [
+   {
+    "case": "Informal cash transfers or undocumented payments from the parent to family members for home care trigger a Medicaid look-back penalty period that leaves future nursing-home care uncovered because no prior written caregiver agreement or contemporaneous records exist.",
+    "source": "https://law.justia.com/cases/new-york/appellate-division-third-department/2016/522888.html"
+   },
+   {
+    "case": "A young child in the household accidentally ingests the grandparent's prescription medications left within reach on a nightstand, countertop, low shelf, or inside a handbag or non-child-resistant pill organizer.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/16912339/"
+   },
+   {
+    "case": "An elderly parent experiencing cognitive decline slips out of the house during an ordinary routine or brief lapse in supervision and becomes lost in the unfamiliar community, requiring an emergency search.",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3141319/"
+   },
+   {
+    "case": "A homeowners association, condominium board, or landlord refuses or obstructs permission to install a necessary exterior accessibility modification such as a wheelchair ramp, forcing a prolonged fair-housing dispute.",
+    "source": "https://www.justice.gov/usao-hi/pr/us-attorneys-office-obtains-162500-settlement-compensating-victim-fair-housing-act"
+   },
+   {
+    "case": "Disagreements among relatives over where an impaired parent should live or who holds valid power of attorney escalate into contested court guardianship proceedings that can override existing care plans and force the parent to be relocated.",
+    "source": "https://law.justia.com/cases/arizona/court-of-appeals-division-two-unpublished/2024/2-ca-cv-2023-0107.html"
    }
   ]
  }
