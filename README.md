@@ -107,4 +107,6 @@ Use `python3` if your system has no `python`.
 [design.md](design.md) explains the choices and [plan.md](plan.md) the steps. `evals/run.py` repeats the comparison. Read the
 warning at the top of that file first: it lets Claude run code unattended.
 
-No license has been chosen yet.
+## License
+
+[MIT](LICENSE)

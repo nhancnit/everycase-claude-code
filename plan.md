@@ -85,5 +85,5 @@ If it does not pass: stop, record why, and tell the owner. Do not lower the bar 
 - [x] Task 4 passes, or the owner accepts the result.
 - [x] Install from the repo into a clean folder and run a real problem.
 - [x] Scan the git history for real email addresses, keys and personal paths.
-- [ ] Choose a license.
+- [x] Choose a license: MIT.
 - [ ] Decide whether claude.ai needs a different name.
