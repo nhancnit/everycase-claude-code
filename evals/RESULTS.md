@@ -18,7 +18,8 @@ arm is judged on its fullest reply: for plain Claude the first one in all 12 run
 | Sentences of advice | 0 | 0 | yes |
 | False claims of completeness | 10 of 24 verdicts | 0 of 24 | yes |
 
-Missed key cases fell by 91%. Case counts add up both judges.
+Missed key cases fell by 91%. Case counts add up both judges. The owner accepted the result, including the condition that was
+missed.
 
 | Problem | Plain Claude, missed of 5 | With the skill |
 |---|---|---|
@@ -53,6 +54,7 @@ How to read it:
   one of them loosely.
 - A first attempt at this round was stopped by a usage limit after 13 conversations. One pair had been judged. The eight plain
   conversations were kept; everything made with the skill was run again after the last changes to the skill and the judging.
+- After this round one line was added to the skill, in `references/enumerate.md`: how to start the script from PowerShell.
 
 ## Round 1 - 2026-12-28 - not passed
 

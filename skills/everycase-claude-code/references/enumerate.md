@@ -24,8 +24,8 @@ Write the variables to a file, for example `cases.json`:
 }
 ```
 
-Run it with the command given in SKILL.md (`python3` where `python` is missing). This example returns, among
-other fields:
+Run it with the command given in SKILL.md (`python3` where `python` is missing). PowerShell has no `<`; there, use
+`cmd /c 'python "<path to the script>" < cases.json'`. This example returns, among other fields:
 
 ```json
 {"status": "OK", "raw": 18, "excluded": 8, "valid": 10}

@@ -75,14 +75,14 @@ Done before the skill so that the answers cannot be shaped by it.
 - [x] Apply the pass conditions in design.md. A closed problem that comes out wrong is run twice more and counts as wrong if at least 2 of 3 runs are.
 - [x] Test triggering with 5 prompts that should call the skill and 5 that should not.
 - [x] Write `RESULTS.md` with numbers, cost, model, date and the limits of a small sample.
-- [ ] If it passes, write `README.md`. Round 1 failed, the skill was changed, and round 2 used new problems; it met three of
-  the four conditions and missed the last by 0.01 percentage points. The owner decides.
+- [x] If it passes, write `README.md`. Round 1 failed, the skill was changed, and round 2 used new problems; it met three of
+  the four conditions and missed the last by 0.01 percentage points. The owner accepted this on 2026-12-28.
 
 If it does not pass: stop, record why, and tell the owner. Do not lower the bar or patch the skill to fit this set.
 
 ## Before going public (the owner decides)
 
-- [ ] Task 4 passes.
+- [x] Task 4 passes, or the owner accepts the result.
 - [x] Install from the repo into a clean folder and run a real problem.
 - [x] Scan the git history for real email addresses, keys and personal paths.
 - [ ] Choose a license.
