@@ -4,7 +4,7 @@ Reads a JSON spec from stdin and writes JSON to stdout:
   variables   {name: [value, ...]}            at least 2 distinct strings each
   exclusions  [{when, reason}]                optional
   groups      [{when, label}]                 optional; a valid case may match only one
-  max_raw     refuse larger products          optional, default 10000
+  max_raw     refuse larger products          optional, default 10000, at most 1000000
 `when` is {name: [value, ...]}: a case matches if every named variable has a listed value.
 
 It proves the arithmetic, not the model: it cannot tell that a variable is missing.
@@ -88,8 +88,8 @@ def enumerate_cases(spec):
             raise SpecError(f'variable "{name}" needs at least 2 values')
         if "*" in values:
             raise SpecError(f'variable "{name}" uses "*", which is reserved for "any value"')
-    if type(max_raw) is not int or max_raw < 1:
-        raise SpecError("max_raw must be a positive integer")
+    if type(max_raw) is not int or not 1 <= max_raw <= 1_000_000:  # every case is held in memory
+        raise SpecError("max_raw must be a whole number from 1 to 1000000")
     _check_rules(exclusions, "reason", "exclusions", variables)
     _check_rules(groups, "label", "groups", variables)
 
@@ -145,7 +145,7 @@ def main():
     try:
         text = sys.stdin.buffer.read().decode("utf-8-sig")
         result = enumerate_cases(json.loads(text, object_pairs_hook=_no_duplicate_keys))
-    except ValueError as error:  # SpecError, bad JSON and bad UTF-8 are all ValueErrors
+    except (ValueError, RecursionError) as error:  # bad spec, JSON or UTF-8; brackets nested too deeply
         _write(sys.stderr, {"error": str(error)})
         return 2
     _write(sys.stdout, result)

@@ -7,6 +7,7 @@ from pathlib import Path
 
 EVALS = Path(__file__).parents[1] / "evals"
 sys.path.insert(0, str(EVALS))
+import run  # noqa: E402
 from run import agreed_advice, score_closed  # noqa: E402
 
 CASES = {c["id"]: c for c in json.loads((EVALS / "cases.json").read_text(encoding="utf-8"))}
@@ -98,8 +99,23 @@ class ScoreClosedTest(unittest.TestCase):
         wrong = rows + [{**whole, "fee": 999}]
         self.assertGreater(score_closed(case, {"cases": wrong})["extra"], 0)
 
+    def test_impossible_regions_are_extra(self):
+        case = CASES["delivery-fee"]
+        for bad in ({"kg_min": 20, "kg_max": 10}, {"km_min": 9, "km_max": 1}, {"kg_max": 10**9}):
+            with self.subTest(bad):
+                rows = case["expected"] + [{**case["expected"][0], **bad}]
+                self.assertGreater(score_closed(case, {"cases": rows})["extra"], 0)
+
     def test_no_answer_misses_everything(self):
         self.assertEqual(score_closed(CASES["best-of-five"], None), {**CLEAN, "missing": 20})
+
+
+class FinalListTest(unittest.TestCase):
+    def test_takes_the_longest_reply(self):
+        # Plain Claude often answers in full at once and only sums up when asked for the final list.
+        full, short = {"text": "1. a\n2. b"}, {"text": "1. a"}
+        self.assertEqual(run.final_list({"turns": [full, short]}), full["text"])
+        self.assertEqual(run.final_list({"turns": [short, full]}), full["text"])
 
 
 class AgreedAdviceTest(unittest.TestCase):

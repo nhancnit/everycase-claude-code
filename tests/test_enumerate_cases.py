@@ -203,6 +203,7 @@ class EnumerateCasesTest(unittest.TestCase):
             "text max_raw": ({"variables": AB, "max_raw": "10"}, "max_raw"),
             "true max_raw": ({"variables": AB, "max_raw": True}, "max_raw"),
             "zero max_raw": ({"variables": AB, "max_raw": 0}, "max_raw"),
+            "huge max_raw": ({"variables": AB, "max_raw": 10**9}, "1000000"),
             "one over max_raw": ({"variables": AB, "max_raw": 3}, "4 combinations"),
             "not an object": ([], "object"),
             "two groups match": (
@@ -229,7 +230,7 @@ class EnumerateCasesTest(unittest.TestCase):
         self.assertIn("at least 2 values", json.loads(done.stderr)["error"])
 
     def test_cli_unreadable_input(self):
-        for raw in (b"", b"{not json", json.dumps(RENT).encode("utf-16")):
+        for raw in (b"", b"{not json", json.dumps(RENT).encode("utf-16"), b"[" * 200000):
             with self.subTest(raw[:9]):
                 done = run_cli(raw)
                 self.assertEqual((done.returncode, done.stdout), (2, b""))

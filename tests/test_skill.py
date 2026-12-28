@@ -43,9 +43,10 @@ class SkillFileTest(unittest.TestCase):
         self.assertNotIn("CLAUDE_SKILL_DIR", self.reference)
 
     def test_no_eval_leak(self):
+        shipped = "".join(p.read_text(encoding="utf-8") for p in SKILL.rglob("*") if p.suffix in (".md", ".py"))
         for case in json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8")):
-            self.assertNotIn(case["id"], self.text)
-            self.assertNotIn(case["problem"], self.text)
+            for secret in [case["id"], case["problem"], *(k["case"] for k in case.get("keys", []))]:
+                self.assertNotIn(secret, shipped)
 
 
 if __name__ == "__main__":

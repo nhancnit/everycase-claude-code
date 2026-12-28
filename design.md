@@ -52,12 +52,12 @@ It proves the arithmetic. It cannot see a missing variable.
 
 ## What the build changed
 
-- **The script matters less than planned.** Claude Opus 5.6 listed 243 combinations with four three-way constraints without
-  a mistake, so the script is suggested from about 200 combinations, not 12.
+- **The script matters less than planned.** In an informal trial (not kept here) Claude Opus 5.6 listed 243 combinations with
+  four three-way constraints without a mistake, so the script is suggested from about 200 combinations, not 12.
 - **Real incidents matter more.** Both reviewers found the first draft too heavy on combinations and too light on events
   nobody thinks of. Searching for incidents became a required test of the draft.
 - **"Hold every variable fixed and look for a different outcome"** was once meant to be the core. In a first trial it did
-  not clearly beat asking "what is missing?", so it is one step among several.
+  not clearly beat asking "what is missing?" (one run, not kept here), so it is one step among several.
 
 ## How it is tested
 
@@ -65,15 +65,18 @@ It proves the arithmetic. It cannot see a missing variable.
 
 - 4 closed problems with known answers, checked by code.
 - 4 open problems, each with 5 key cases taken from real incidents. The problems and keys were written by GPT-6.3-Astra and
-  Gemini 4 Neon and kept from the author of the skill. They were chosen in a separate pilot, then locked. 3 fresh runs each.
-- The model is only told the facts it actually asks for.
-- Both models judge the lists blind; their scores are averaged.
+  Gemini 4 Neon, checked by the other one, kept from the author of the skill, and locked before the runs. 3 fresh runs each.
+- Both arms start from the same request and are asked for a final list; the skill arm calls the skill by name. The model is
+  only told the facts it actually asks for.
+- Both models judge the lists without being told which arm they come from; their scores are averaged. Each arm is judged on
+  its fullest reply, because plain Claude often lists everything at once and then only sums up.
+- Sentences either judge calls advice are shown to both again, without their origin. They count if both confirm.
 
 **The skill passes only if all four hold:** no closed problem wrong; at least 30% fewer key cases missed, and better on at
 least 3 of the 4 open problems; no higher share of bad cases; no advice and no false claim of completeness.
 
-In a simulation that treats key cases as independent, a useless skill meets the condition on open problems about 3-9% of the
-time. This is a screening test, not proof.
+This is a screening test, not proof: a handful of problems, and the two models that judge also wrote the keys. After a failed
+round the skill may be changed, but then it is tested on new problems.
 
 ## Not certain
 

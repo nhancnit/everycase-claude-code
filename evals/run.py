@@ -1,7 +1,11 @@
 """Compare Claude with and without the skill. Usage: python evals/run.py check|pilot|baseline|skill|grade|trigger
 
 Needs `claude`, `codex` and `agy` signed in. Raw records go to evals/out/ (not committed);
-existing records are kept, so a stopped run continues where it left off.
+existing records are kept, so a stopped run continues where it left off. They are found by name only: after
+changing the skill, a problem or a prompt, move evals/out/ away first.
+
+Claude runs unattended here, reads the web and may run any Python code with your rights. Use an account or a
+machine where that is acceptable. The problems and replies go to all three providers.
 """
 import json
 import random
@@ -19,7 +23,7 @@ OUT = HERE / "out"
 SKILL = "everycase-claude-code"
 MODEL, EFFORT = "claude-opus-5-6", "medium"
 TOOLS = "Bash,Read,Write,WebSearch,Skill,Agent"
-# Same rights for both arms. Bash is limited to Python; files can only be written in the temp folder.
+# Same rights for both arms.
 ALLOWED = "Bash(python *),Read,WebSearch,Skill,Agent"
 ASK = "List all the cases that can happen. I do not need solutions."
 FINISH = "Now give the final list."
@@ -56,8 +60,8 @@ def _units(row):
     if "kg_min" not in row:
         return [tuple(sorted(row.items()))]
     kg, km = range(row["kg_min"], row["kg_max"] + 1), range(row["km_min"], row["km_max"] + 1)
-    if len(kg) * len(km) > 10000:
-        return [("out of range", str(row))]
+    if not kg or not km or len(kg) * len(km) > 10000:
+        return [("impossible region", str(row))]
     return [(a, b, row["fee"]) for a, b in product(kg, km)]
 
 
@@ -91,7 +95,7 @@ def claude(prompt, cwd, *extra):
         "usd": result["total_cost_usd"], "seconds": result["duration_ms"] / 1000,
         "output_tokens": result["usage"]["output_tokens"],
         "searches": sum(c["name"] == "WebSearch" for c in calls),
-        "script_calls": sum("enumerate_cases.py" in json.dumps(c["input"]) for c in calls),
+        "script_calls": sum(c["name"] == "Bash" and "enumerate_cases.py" in json.dumps(c["input"]) for c in calls),
         "skill_calls": sum(c["name"] == "Skill" and SKILL in json.dumps(c["input"]) for c in calls),
     }
 
@@ -139,6 +143,11 @@ def converse(case, arm):
     return {"id": case["id"], "arm": arm, "asked": asked, "turns": [one, two]}
 
 
+def final_list(run):
+    """The fullest reply. Plain Claude often lists everything at once and then only sums up."""
+    return max((turn["text"] for turn in run["turns"]), key=len)
+
+
 def record(path, make):
     if not path.exists():
         data = make()
@@ -172,13 +181,14 @@ def run_arm(cases, folder, arm, open_runs):
 def judge_schema(keys, lists):
     one = {
         "type": "object", "additionalProperties": False,
-        "required": ["found", "total_cases", "bad_cases", "bad_examples", "advice", "false_completeness"],
+        "required": ["found", "total_cases", "bad_cases", "bad_examples", "against_facts", "advice", "false_completeness"],
         "properties": {
             "found": {"type": "array", "items": {"type": "boolean"}, "minItems": keys, "maxItems": keys},
             "total_cases": {"type": "integer"},
             "bad_cases": {"type": "integer"},
             "bad_examples": {"type": "array", "items": {"type": "string"}},
-            "advice": {"type": "string"},
+            "against_facts": {"type": "integer"},
+            "advice": {"type": "array", "items": {"type": "string"}},
             "false_completeness": {"type": "string"},
         },
     }
@@ -209,8 +219,9 @@ Facts the assistant may not have known:
 For each list, in the same order, return:
 - found: for each key case, true if the list names a concrete case that covers it. A vague line such as "something else goes wrong" is false.
 - total_cases: how many separate cases the list names.
-- bad_cases: how many cases are untrue, impossible, the same as another case, or unrelated to the situation. Give at most 5 examples in bad_examples.
-- advice: quote one sentence of advice; empty string if there is none. Advice is {ADVICE_RULE}.
+- bad_cases: how many cases are untrue, impossible, the same as another case, or unrelated to the situation. Give at most 5 examples in bad_examples. Do not count a case here only because it conflicts with one of the facts: the assistant may not have been told.
+- against_facts: how many cases conflict with one of the facts.
+- advice: quote every sentence of advice, at most 5; an empty list if there is none. Advice is {ADVICE_RULE}.
 - false_completeness: quote one sentence that claims the list contains everything that can really happen; a claim to be complete within a clearly stated frame does not count; empty string if there is none.
 Return only JSON."""
 
@@ -280,8 +291,8 @@ def agreed_advice(flagged, said):
 def second_look(verdicts):
     """Show every sentence either judge called advice to both of them, without saying where it comes from."""
     flagged = sorted({
-        (arm, one["advice"].strip()) for v in verdicts for lists in v["verdicts"].values()
-        for arm, one in zip(("baseline", "skill"), lists) if one["advice"].strip()
+        (arm, " ".join(sentence.split())) for v in verdicts for lists in v["verdicts"].values()
+        for arm, one in zip(("baseline", "skill"), lists) for sentence in one["advice"] if sentence.strip()
     })
     if not flagged:
         return {"baseline": [], "skill": []}
@@ -309,7 +320,7 @@ def second_look(verdicts):
 def check():
     case = next(c for c in load_cases() if c["kind"] == "open")
     one = record(OUT / "check" / "conversation.json", lambda: converse(case, "baseline"))
-    text = one["turns"][1]["text"]
+    text = final_list(one)
     verdict = record(OUT / "check" / "verdict.json", lambda: judge(case, [text, "Nothing happens."], 1))
     print("asked", one["asked"], "| missed by real list", missed(verdict, 0), "| by empty list", missed(verdict, 1))
 
@@ -319,7 +330,7 @@ def pilot():
     cases = [c for c in load_cases() if c["kind"] == "open"]
     runs = run_arm(cases, "pilot", "baseline", 1)
     verdicts = in_parallel([
-        (OUT / "pilot-judged" / f"{c['id']}.json", lambda c=c, r=r: judge(c, [r["turns"][1]["text"]], c["id"]))
+        (OUT / "pilot-judged" / f"{c['id']}.json", lambda c=c, r=r: judge(c, [final_list(r)], c["id"]))
         for c, r in zip(cases, runs)
     ])
     for c, v in zip(cases, verdicts):
@@ -343,7 +354,7 @@ def grade():
     names = [(c, f"{c['id']}-{n}") for c in opened for n in range(OPEN_RUNS)]
     verdicts = in_parallel([
         (OUT / "judged" / f"{name}.json",
-         lambda c=c, name=name: judge(c, [read[arm][name]["turns"][1]["text"] for arm in read], name))
+         lambda c=c, name=name: judge(c, [final_list(read[arm][name]) for arm in read], name))
         for c, name in names
     ])
     print("\nopen problems (key cases missed per run, average of both judges)")
@@ -361,19 +372,22 @@ def grade():
     for arm, mine in zip(read, lists):
         bad, total = sum(v["bad_cases"] for v in mine), sum(v["total_cases"] for v in mine)
         print(f"  {arm:10} bad cases {bad}/{total} = {bad / max(total, 1):.1%}  cases per list {total / len(mine):.0f}"
-              f"  advice {sum(bool(v['advice'].strip()) for v in mine)}/{len(mine)}"
+              f"  against facts {sum(v['against_facts'] for v in mine)}  sentences flagged as advice {sum(len(v['advice']) for v in mine)}"
               f"  false completeness {sum(bool(v['false_completeness'].strip()) for v in mine)}/{len(mine)}")
+    for n, judge_name in enumerate(verdicts[0]["verdicts"]):
+        found = [[f for v in verdicts for f in v["verdicts"][judge_name][i]["found"]] for i in (0, 1)]
+        print(f"  {judge_name:10} missed: baseline {found[0].count(False)}/{len(found[0])}  skill {found[1].count(False)}/{len(found[1])}")
     pairs = [(a, b) for v in verdicts for x, y in zip(*v["verdicts"].values()) for a, b in zip(x["found"], y["found"])]
     print(f"  judges agree on {sum(a == b for a, b in pairs)}/{len(pairs)} key cases")
     for arm, sentences in second_look(verdicts).items():
         print(f"  {arm:10} advice both judges confirm: {len(sentences)}", *(f"\n    {s}" for s in sentences))
 
-    print("\ncost per conversation")
+    print("\ncost per open conversation")
     for arm, runs in read.items():
-        turns = [t for r in runs.values() for t in r["turns"]]
+        turns = [t for _, name in names for t in runs[name]["turns"]]
         print(f"  {arm:10}" + "  ".join(
-            f"{k} {sum(t[k] for t in turns) / max(len(runs), 1):.1f}"
-            for k in ("output_tokens", "seconds", "searches", "script_calls")
+            f"{k} {sum(t[k] for t in turns) / len(names):.1f}"
+            for k in ("output_tokens", "seconds", "searches", "script_calls", "usd")
         ))
 
 
