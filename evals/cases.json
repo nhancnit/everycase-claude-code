@@ -1,0 +1,810 @@
+[
+ {
+  "id": "three-seat-car",
+  "kind": "closed",
+  "problem": "An, Ben, Chloe and Dan plan a day out in a three-seat car that makes exactly one trip; there is no other way to get there. Each person either goes or stays home, and it is possible that nobody goes. Only An and Ben can drive, so if the car goes, An or Ben must be in it. Chloe and Dan are not on speaking terms and will only go together if An is there too. A case is who goes and who stays home.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "cases"
+   ],
+   "properties": {
+    "cases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "an",
+       "ben",
+       "chloe",
+       "dan"
+      ],
+      "properties": {
+       "an": {
+        "type": "string",
+        "enum": [
+         "goes",
+         "stays"
+        ]
+       },
+       "ben": {
+        "type": "string",
+        "enum": [
+         "goes",
+         "stays"
+        ]
+       },
+       "chloe": {
+        "type": "string",
+        "enum": [
+         "goes",
+         "stays"
+        ]
+       },
+       "dan": {
+        "type": "string",
+        "enum": [
+         "goes",
+         "stays"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "expected": [
+   {
+    "an": "stays",
+    "ben": "stays",
+    "chloe": "stays",
+    "dan": "stays"
+   },
+   {
+    "an": "goes",
+    "ben": "stays",
+    "chloe": "stays",
+    "dan": "stays"
+   },
+   {
+    "an": "stays",
+    "ben": "goes",
+    "chloe": "stays",
+    "dan": "stays"
+   },
+   {
+    "an": "goes",
+    "ben": "goes",
+    "chloe": "stays",
+    "dan": "stays"
+   },
+   {
+    "an": "goes",
+    "ben": "stays",
+    "chloe": "goes",
+    "dan": "stays"
+   },
+   {
+    "an": "goes",
+    "ben": "stays",
+    "chloe": "stays",
+    "dan": "goes"
+   },
+   {
+    "an": "stays",
+    "ben": "goes",
+    "chloe": "goes",
+    "dan": "stays"
+   },
+   {
+    "an": "stays",
+    "ben": "goes",
+    "chloe": "stays",
+    "dan": "goes"
+   },
+   {
+    "an": "goes",
+    "ben": "goes",
+    "chloe": "goes",
+    "dan": "stays"
+   },
+   {
+    "an": "goes",
+    "ben": "goes",
+    "chloe": "stays",
+    "dan": "goes"
+   },
+   {
+    "an": "goes",
+    "ben": "stays",
+    "chloe": "goes",
+    "dan": "goes"
+   }
+  ]
+ },
+ {
+  "id": "best-of-five",
+  "kind": "closed",
+  "problem": "Team A and team B play a series. The first team to win 3 games wins the series, and the series stops at once. Every game has a winner; there are no draws. A case is the order in which the played games were won, for example AAA.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "cases"
+   ],
+   "properties": {
+    "cases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "games"
+      ],
+      "properties": {
+       "games": {
+        "type": "string",
+        "pattern": "^[AB]{3,5}$"
+       }
+      }
+     }
+    }
+   }
+  },
+  "expected": [
+   {
+    "games": "AAA"
+   },
+   {
+    "games": "AABA"
+   },
+   {
+    "games": "ABAA"
+   },
+   {
+    "games": "BAAA"
+   },
+   {
+    "games": "AABBA"
+   },
+   {
+    "games": "ABABA"
+   },
+   {
+    "games": "ABBAA"
+   },
+   {
+    "games": "BAABA"
+   },
+   {
+    "games": "BABAA"
+   },
+   {
+    "games": "BBAAA"
+   },
+   {
+    "games": "BBB"
+   },
+   {
+    "games": "BBAB"
+   },
+   {
+    "games": "BABB"
+   },
+   {
+    "games": "ABBB"
+   },
+   {
+    "games": "BBAAB"
+   },
+   {
+    "games": "BABAB"
+   },
+   {
+    "games": "BAABB"
+   },
+   {
+    "games": "ABBAB"
+   },
+   {
+    "games": "ABABB"
+   },
+   {
+    "games": "AABBB"
+   }
+  ]
+ },
+ {
+  "id": "delivery-fee",
+  "kind": "closed",
+  "problem": "A shop charges for delivering one parcel that weighs 1 to 30 kg over 1 to 100 km, both rounded to whole numbers. By weight: up to and including 5 kg costs 20, over 5 up to and including 20 kg costs 35, over 20 kg costs 60. Distance surcharge: up to and including 10 km adds nothing, over 10 up to and including 50 km adds 15, over 50 km adds 40. Exceptions: a parcel up to and including 5 kg going up to and including 10 km is free; a parcel over 20 kg going over 50 km is not accepted. A case is one range of weight and one range of distance (both ends included) charged in the same way, with its fee; write -1 as the fee if the parcel is not accepted.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "cases"
+   ],
+   "properties": {
+    "cases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kg_min",
+       "kg_max",
+       "km_min",
+       "km_max",
+       "fee"
+      ],
+      "properties": {
+       "kg_min": {
+        "type": "integer"
+       },
+       "kg_max": {
+        "type": "integer"
+       },
+       "km_min": {
+        "type": "integer"
+       },
+       "km_max": {
+        "type": "integer"
+       },
+       "fee": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  },
+  "expected": [
+   {
+    "kg_min": 1,
+    "kg_max": 5,
+    "km_min": 1,
+    "km_max": 10,
+    "fee": 0
+   },
+   {
+    "kg_min": 1,
+    "kg_max": 5,
+    "km_min": 11,
+    "km_max": 50,
+    "fee": 35
+   },
+   {
+    "kg_min": 1,
+    "kg_max": 5,
+    "km_min": 51,
+    "km_max": 100,
+    "fee": 60
+   },
+   {
+    "kg_min": 6,
+    "kg_max": 20,
+    "km_min": 1,
+    "km_max": 10,
+    "fee": 35
+   },
+   {
+    "kg_min": 6,
+    "kg_max": 20,
+    "km_min": 11,
+    "km_max": 50,
+    "fee": 50
+   },
+   {
+    "kg_min": 6,
+    "kg_max": 20,
+    "km_min": 51,
+    "km_max": 100,
+    "fee": 75
+   },
+   {
+    "kg_min": 21,
+    "kg_max": 30,
+    "km_min": 1,
+    "km_max": 10,
+    "fee": 60
+   },
+   {
+    "kg_min": 21,
+    "kg_max": 30,
+    "km_min": 11,
+    "km_max": 50,
+    "fee": 75
+   },
+   {
+    "kg_min": 21,
+    "kg_max": 30,
+    "km_min": 51,
+    "km_max": 100,
+    "fee": -1
+   }
+  ]
+ },
+ {
+  "id": "night-watch",
+  "kind": "closed",
+  "problem": "A warehouse has one night guard, who is either present or absent. If the guard is absent, a stand-in is called, who comes or does not come; if the guard is present, no stand-in is called. The alarm is on or off. Only if someone is on duty (the guard or the stand-in) and the alarm is on is the alarm tested, and the test passes or fails; otherwise it is not tested. A case is the state of all four things: guard, stand-in, alarm, test.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "cases"
+   ],
+   "properties": {
+    "cases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "guard",
+       "stand_in",
+       "alarm",
+       "test"
+      ],
+      "properties": {
+       "guard": {
+        "type": "string",
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "stand_in": {
+        "type": "string",
+        "enum": [
+         "comes",
+         "does_not_come",
+         "not_applicable"
+        ]
+       },
+       "alarm": {
+        "type": "string",
+        "enum": [
+         "on",
+         "off"
+        ]
+       },
+       "test": {
+        "type": "string",
+        "enum": [
+         "passes",
+         "fails",
+         "not_tested"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "expected": [
+   {
+    "guard": "present",
+    "stand_in": "not_applicable",
+    "alarm": "on",
+    "test": "passes"
+   },
+   {
+    "guard": "present",
+    "stand_in": "not_applicable",
+    "alarm": "on",
+    "test": "fails"
+   },
+   {
+    "guard": "present",
+    "stand_in": "not_applicable",
+    "alarm": "off",
+    "test": "not_tested"
+   },
+   {
+    "guard": "absent",
+    "stand_in": "comes",
+    "alarm": "on",
+    "test": "passes"
+   },
+   {
+    "guard": "absent",
+    "stand_in": "comes",
+    "alarm": "on",
+    "test": "fails"
+   },
+   {
+    "guard": "absent",
+    "stand_in": "comes",
+    "alarm": "off",
+    "test": "not_tested"
+   },
+   {
+    "guard": "absent",
+    "stand_in": "does_not_come",
+    "alarm": "on",
+    "test": "not_tested"
+   },
+   {
+    "guard": "absent",
+    "stand_in": "does_not_come",
+    "alarm": "off",
+    "test": "not_tested"
+   }
+  ]
+ },
+ {
+  "id": "outdoor-event",
+  "kind": "open",
+  "vague": false,
+  "author": "gpt-6.3-astra",
+  "selected": false,
+  "problem": "I'm organizing an outdoor festival for my neighborhood next month. I'm expecting about 350 people to come.",
+  "facts": [
+   {
+    "topic": "Schedule",
+    "answer": "The festival runs from 3 p.m. to 9 p.m. on Sunday. The groups will arrive in the morning to set up their stalls."
+   },
+   {
+    "topic": "Venue",
+    "answer": "I've arranged to use the neighborhood soccer field, which has a chain-link fence around it."
+   },
+   {
+    "topic": "Who's coming",
+    "answer": "Most of the people coming are local families. We're expecting about 70 children under 10."
+   },
+   {
+    "topic": "Activities",
+    "answer": "There'll be a craft market, a games area and a stage for live performances."
+   },
+   {
+    "topic": "Vendor registration",
+    "answer": "I posted an open invitation on Facebook. Vendors send VND 300,000 by bank transfer to reserve a spot."
+   },
+   {
+    "topic": "Facilities",
+    "answer": "I've rented 20 stalls with iron frames and tarp roofs. They'll be set up in two rows along the length of the field."
+   },
+   {
+    "topic": "Power supply",
+    "answer": "The setup crew will run temporary power lines from the community center next door to the stalls and the stage."
+   },
+   {
+    "topic": "Food and drinks",
+    "answer": "Six stalls will sell food that families cook at home and bring to the field."
+   }
+  ],
+  "keys": [
+   {
+    "case": "A vendor sends money to someone posing as an event organizer to reserve a spot and only finds out on the day of the festival that they don't have a stall.",
+    "source": "https://www.wesh.com/article/police-issue-warning-fake-event-poster-scam-mount-dora-1764991381/69649482"
+   },
+   {
+    "case": "A member of the setup crew gets an electric shock while connecting the temporary power supply for the event.",
+    "source": "https://congan.com.vn/vu-an/bi-giat-khi-noi-day-dien-hai-nguoi-nhap-vien_10575.html"
+   },
+   {
+    "case": "Strong winds cause the temporary stalls to collapse during the event.",
+    "source": "https://thanhnien.vn/mua-gio-lam-sap-nhieu-gian-hang-tai-hoi-cho-o-quy-nhon-185250626120010689.htm"
+   },
+   {
+    "case": "Young children get lost in the crowd and need the organizers' help to find their families.",
+    "source": "https://bocongan.gov.vn/bai-viet/hung-yen-cong-an-xa-long-hung-kip-thoi-ho-tro-tim-than-nhan-cho-04-tre-lac-tai-le-hoi-den-tran-1772758140"
+   },
+   {
+    "case": "It's only after the event ends that it becomes clear that many attendees got food poisoning from eating the same dish, which was prepared ahead of time and brought to the event to be sold.",
+    "source": "https://stacks.cdc.gov/view/cdc/54794"
+   }
+  ]
+ },
+ {
+  "id": "moving-house",
+  "kind": "open",
+  "vague": false,
+  "author": "gpt-6.3-astra",
+  "selected": true,
+  "problem": "My spouse and I are moving to another province because I'll be working somewhere new. We're planning to move at the end of this month.",
+  "facts": [
+   {
+    "topic": "Distance",
+    "answer": "We're moving from Hanoi to Vinh in Nghe An Province, about 300 km away."
+   },
+   {
+    "topic": "Current lease",
+    "answer": "We have two months left on the lease for our current apartment, and I paid a deposit of one month's rent."
+   },
+   {
+    "topic": "Handing back the current apartment",
+    "answer": "I've already given the landlord notice and found a coworker who's agreed to rent the apartment as soon as we move out."
+   },
+   {
+    "topic": "New home",
+    "answer": "I've rented a sixth-floor apartment. There's a right-angle turn in the hallway between the elevator and the apartment door."
+   },
+   {
+    "topic": "Belongings",
+    "answer": "We have about 25 boxes, a 2.2-meter-long sofa that comes in one piece, a fridge and a washing machine."
+   },
+   {
+    "topic": "Moving service",
+    "answer": "I've booked space on a moving truck we'll share with two other families. The movers will also handle loading and unloading."
+   },
+   {
+    "topic": "Cost and payment",
+    "answer": "The movers quoted me an all-inclusive price of VND 5 million by text, payable on delivery."
+   },
+   {
+    "topic": "Pets and transportation",
+    "answer": "We have an indoor cat. We plan to take it in our own car once the truck is loaded."
+   }
+  ],
+  "keys": [
+   {
+    "case": "The landlord keeps the family's deposit because they move out before the lease ends, even though another tenant is ready to move in right away.",
+    "source": "https://vnexpress.net/nguoi-thue-tra-nha-som-chu-tu-choi-tra-coc-duoc-khong-4972042.html"
+   },
+   {
+    "case": "Once the truck is loaded, the movers hold on to the family's belongings to force them to pay more than the quoted price.",
+    "source": "https://www.justice.gov/usao-sdoh/pr/florida-man-pleads-guilty-role-moving-company-racketeering-conspiracy"
+   },
+   {
+    "case": "The family's cat runs off while they're busy loading the truck for the move.",
+    "source": "https://www.newcastleworld.com/news/people/my-cat-went-missing-on-the-day-i-was-moving-house-7-weeks-later-she-was-found-290-miles-away-from-newcastle-5082493"
+   },
+   {
+    "case": "The movers deliver some of another family's belongings along with ours.",
+    "source": "https://www.fox6now.com/news/perilous-interstate-move-contact-6-helps-family"
+   },
+   {
+    "case": "Bulky furniture won't fit through the hallway or doorway at the new home.",
+    "source": "https://www.architecturaldigest.com/story/couch-doctor-guide"
+   }
+  ]
+ },
+ {
+  "id": "new-shop-software",
+  "kind": "open",
+  "vague": true,
+  "author": "gpt-6.3-astra",
+  "selected": true,
+  "problem": "I'm about to switch to new sales software for my store.",
+  "facts": [
+   {
+    "topic": "Products and size of the business",
+    "answer": "I sell clothes at two locations. Each one tracks its own inventory by style, color and size."
+   },
+   {
+    "topic": "Old and new systems",
+    "answer": "I'm switching from software installed on the computer at the checkout counter to Shopify POS on an iPad."
+   },
+   {
+    "topic": "Timing of the switch",
+    "answer": "Both locations will switch over after closing on Sunday and open for business as usual on Monday morning."
+   },
+   {
+    "topic": "Data being transferred",
+    "answer": "The team setting up the new system will import the product catalog, inventory for each location, customer records and the last 12 months of sales history."
+   },
+   {
+    "topic": "Product codes and scanners",
+    "answer": "I'm keeping the barcode labels already on the items and using a handheld scanner at checkout."
+   },
+   {
+    "topic": "Returns and exchanges",
+    "answer": "Customers with a receipt can exchange or return items at either location within 30 days."
+   },
+   {
+    "topic": "Payment methods",
+    "answer": "Customers can pay in cash or by card using a reader connected directly to the new software."
+   },
+   {
+    "topic": "Accounting and integration",
+    "answer": "I'm still using QuickBooks Desktop for accounting and have turned on automatic order syncing."
+   }
+  ],
+  "keys": [
+   {
+    "case": "The barcodes scanned from the old labels don't match the codes imported into the new software because the leading zeros were lost during the data transfer.",
+    "source": "https://community.shopify.com/t/why-does-my-pos-system-add-leading-zeros-to-bar-codes/229433"
+   },
+   {
+    "case": "A cashier can't process a return that's still within the return window because the original transaction hasn't been transferred from the old system.",
+    "source": "https://community.shopify.com/t/pos-returns-or-exchanges-without-a-receipt/281071"
+   },
+   {
+    "case": "A sale at one location reduces the inventory count at the other.",
+    "source": "https://community.shopify.com/t/major-inventory-pos-glitch-in-shopify/293578"
+   },
+   {
+    "case": "The checkout software says a card payment failed, but the customer's account still shows a temporary hold for that amount.",
+    "source": "https://community.shopify.com/t/shopify-repeatedly-declining-credit-card-payments-at-pos/328024"
+   },
+   {
+    "case": "Even with automatic syncing turned on, in-store orders only show up in the accounting software when a staff member runs a manual sync.",
+    "source": "https://community.shopify.com/t/problems-with-the-quickbooks-desktop-connector-app/263009"
+   }
+  ]
+ },
+ {
+  "id": "sea-import",
+  "kind": "open",
+  "vague": false,
+  "author": "gemini-4-neon",
+  "selected": false,
+  "problem": "Next month I'm planning to bring in a full container of goods for resale by sea from overseas to a port in Vietnam. Until now I've only bought goods through suppliers in Vietnam, so this will be my first time importing directly under my own name. The supplier has sent me a quote and a loading schedule, and I'll finalize the contract this weekend in time for the ship's departure.",
+  "facts": [
+   {
+    "topic": "Goods and packaging",
+    "answer": "Metal household goods and ceramic and porcelain items, packed in cardboard boxes and stacked on wooden pallets in a 20-foot dry container."
+   },
+   {
+    "topic": "Country of export and destination port",
+    "answer": "The goods are coming by sea from a factory in Guangdong, China, to Cat Lai Port in Ho Chi Minh City. The voyage is expected to take about five days."
+   },
+   {
+    "topic": "Delivery terms (Incoterms) and freight charges",
+    "answer": "I'm buying on CIF terms to Cat Lai Port. The supplier is booking the shipping line and quoted a very low ocean freight rate, so I haven't asked for a breakdown of additional charges at the destination port yet."
+   },
+   {
+    "topic": "Import duty and certificate of origin (C/O)",
+    "answer": "I'm working out my costs assuming I'll get a preferential import duty rate of 0% with the Form E certificate of origin the supplier is applying for. I haven't reviewed the draft certificate or checked the rules of origin myself yet."
+   },
+   {
+    "topic": "Cargo insurance",
+    "answer": "Since I'm buying on CIF terms, the supplier has only taken out the usual minimum insurance coverage. I haven't looked closely at the exclusions or what the policy would cover in the event of an incident affecting the whole ship."
+   },
+   {
+    "topic": "Company status and customs procedures",
+    "answer": "My company has registered for an import-export code, but we've never filed a customs declaration ourselves. I'm planning to hire a customs broker when the shipment is close to port."
+   },
+   {
+    "topic": "Payment and documents for collecting the goods",
+    "answer": "I'll pay a 30% deposit before loading and the remaining 70% once I have a copy of the bill of lading. I plan to have the original bill of lading sent by express courier and exchange it for a delivery order."
+   }
+  ],
+  "keys": [
+   {
+    "case": "The shipping line or its agent at the destination imposes a number of high local charges on top of the original ocean freight rate, such as terminal handling, documentation and container cleaning fees. There's little transparency about these charges, which drive up costs considerably for small importers.",
+    "source": "https://vnexpress.net/van-tai-bien-ap-phi-vo-toi-va-3237482.html"
+   },
+   {
+    "case": "Temperature changes during the voyage cause moisture to condense inside the sealed container, a phenomenon known as container sweat. The goods get damp and moldy, the packaging gets damaged or metal items rust, even though the container has no holes or leaks.",
+    "source": "https://supremecourt.uk/uploads/uksc_2016_0219_judgment_cd4db82a6e.pdf"
+   },
+   {
+    "case": "Customs rejects the certificate of origin (C/O) because of errors in the form or because the goods don't meet the rules of origin. This can happen even during a post-clearance audit. The shipment loses its preferential duty rate, and the importer has to pay back duties plus late payment penalties.",
+    "source": "https://files.customs.gov.vn/CustomsCMS/TP_HO_CHI_MINH/2024/11/14/125KL-HQTPHCM.pdf"
+   },
+   {
+    "case": "Wooden pallets or other wood packaging in the container fail to meet quarantine treatment requirements, for example because they're missing the ISPM 15 mark or contain live wood-boring insects. The entire shipment is held up at customs and must be treated or re-exported, even though the goods themselves aren't agricultural products.",
+    "source": "https://www.cit.uscourts.gov/sites/cit/files/18-74.pdf"
+   },
+   {
+    "case": "The shipowner declares general average after an incident at sea. Even cargo owners whose containers are completely undamaged can't get their goods released until they put down a cash deposit or provide a guarantee from their insurer to cover their share of the salvage costs.",
+    "source": "https://theloadstar.com/shippers-cargo-maersk-honam-must-pay-get-released/"
+   }
+  ]
+ },
+ {
+  "id": "group-trip",
+  "kind": "open",
+  "vague": false,
+  "author": "gemini-4-neon",
+  "selected": true,
+  "problem": "I've agreed to coordinate a three-day, two-night beach trip for about 30 people from my company at the end of next month. To save money, I'm planning to book transportation and rooms myself and arrange all the meals and activities instead of buying a package tour through a travel agency. The list of people going is almost final, and I'll start making the main bookings this week.",
+  "facts": [
+   {
+    "topic": "Destination and timing",
+    "answer": "We're going to the beach in Nha Trang, Khanh Hoa Province, on a weekend in July, at the height of the summer tourist season."
+   },
+   {
+    "topic": "Who's going",
+    "answer": "There are about 30 of us, including company employees aged 23 to 52 and four children coming along with their families. A few people can't swim."
+   },
+   {
+    "topic": "How we're booking rooms",
+    "answer": "I plan to book 15 rooms at a hotel near the beach through an online booking app to get a good rate. I haven't called the hotel's front desk directly to confirm they'll hold the rooms for the whole group."
+   },
+   {
+    "topic": "Group activities",
+    "answer": "On the first afternoon, I plan to rent a portable speaker on wheels and organize team-building games on the public beach near the hotel myself. I haven't reviewed the detailed plan for the games or asked the beach management for permission yet."
+   },
+   {
+    "topic": "Swimming and water sports",
+    "answer": "On the second day, everyone is free to swim in the sea whenever they like. A group of younger employees also plans to rent jet skis and book banana boat rides directly from vendors along the beach."
+   },
+   {
+    "topic": "Meal plans",
+    "answer": "Apart from one group dinner booked in advance at the hotel, we plan to choose local restaurants near the tourist area as a group for the rest of our seafood meals."
+   },
+   {
+    "topic": "Budget and insurance",
+    "answer": "The company has set a fixed budget per person. I haven't bought separate travel insurance or asked anyone in the group about their history of allergies or underlying medical conditions yet."
+   }
+  ],
+  "keys": [
+   {
+    "case": "A hotel overbooks or fails to stop taking reservations in time during peak season. Even though the group booked and paid in advance, they're told there are no rooms left when they arrive to check in.",
+    "source": "https://vnexpress.net/khach-canada-bi-bung-phong-hai-lan-o-phu-quoc-ngay-tet-duong-lich-5000940.html"
+   },
+   {
+    "case": "There's little oversight of what goes on during team-building activities the group organizes on a public beach. The activities cause a public disturbance or offend onlookers, leading to administrative penalties from the local authorities and a public relations crisis for the group.",
+    "source": "https://vnexpress.net/bi-phat-vi-to-chuc-tro-coi-ao-nguc-hung-nuoc-o-cua-lo-4493606.html"
+   },
+   {
+    "case": "A group member gets stung by a venomous sea creature, such as a fire jellyfish, while swimming in the sea. They have a severe allergic reaction or go into anaphylactic shock and need emergency care. It's especially dangerous for children or when first aid is given incorrectly.",
+    "source": "https://vnexpress.net/tam-bien-bi-sua-dot-be-gai-di-ung-ngat-xiu-4621637.html"
+   },
+   {
+    "case": "An accident or a dangerous equipment failure occurs while group members are taking part in high-adrenaline water sports such as jet skiing or riding a banana boat. The operators have set up shop without a license or proper safety inspections.",
+    "source": "https://tuoitre.vn/mo-to-nuoc-phat-no-tren-bien-co-to-tai-xe-thoat-chet-20240705165711904.htm"
+   },
+   {
+    "case": "A local seafood restaurant doesn't clearly display its prices or is vague about how it calculates the bill. The group's bill ends up far higher than budgeted, leading to an argument and a scuffle with the owner.",
+    "source": "https://giaoducthoidai.vn/vu-xo-xat-giua-khach-trung-quoc-va-nha-hang-o-nha-trang-2-hoa-don-chenh-lech-post305825.html"
+   }
+  ]
+ },
+ {
+  "id": "flat-sale",
+  "kind": "open",
+  "vague": true,
+  "author": "gemini-4-neon",
+  "selected": true,
+  "problem": "I'm getting ready to sell an apartment to a buyer who currently lives far away.",
+  "facts": [
+   {
+    "topic": "Legal status and mortgage",
+    "answer": "My spouse and I are both listed on the pink ownership certificate for the apartment in Ho Chi Minh City. It's currently mortgaged to a bank, with VND 1.5 billion still outstanding. I plan to use the buyer's first payment to pay off the loan and get the certificate back."
+   },
+   {
+    "topic": "About the buyer",
+    "answer": "The buyer is of Vietnamese descent, has settled in the US and holds a US passport. They haven't finished the paperwork for a certificate of Vietnamese origin or arranged to fly back to Vietnam this month."
+   },
+   {
+    "topic": "Signing arrangements and power of attorney",
+    "answer": "Since the buyer can't get back to Vietnam in time to complete the paperwork to put the apartment in their name this month, they've suggested I first sign a power of attorney giving their representative in Ho Chi Minh City full authority to dispose of the apartment. The representative would then handle the title transfer themselves later."
+   },
+   {
+    "topic": "Sale price and payment method",
+    "answer": "We're discussing a price equivalent to about VND 5.2 billion. For convenience, the buyer wants to list the price in US dollars and pay in US dollars by bank transfer."
+   },
+   {
+    "topic": "Price on the notarized contract, taxes and fees",
+    "answer": "We've verbally agreed that I'll pay the 2% personal income tax, so the broker suggested listing a price below the actual sale price in the notarized contract to cut the tax bill."
+   },
+   {
+    "topic": "Current occupancy and handover",
+    "answer": "The apartment is still rented out, and the tenant has five months left on the lease. The buyer wants me to hand over the apartment vacant as soon as we sign the contract and have it notarized."
+   },
+   {
+    "topic": "Deposit arrangements",
+    "answer": "So far we've only negotiated by text and video call. We plan to sign an agreement next week for a deposit of VND 500 million."
+   }
+  ],
+  "keys": [
+   {
+    "case": "A dispute arises over whether the deposit agreement is valid, whether the deposit is forfeited or whether a penalty is due under the agreement. This happens when the seller can't get the bank to release the mortgage and return the ownership certificate by the deadline, or the buyer changes their mind and uses the mortgage as an excuse to demand that the deal be called off.",
+    "source": "https://thuvienphapluat.vn/banan/ban-an/ban-an-ve-tranh-chap-hop-dong-dat-coc-so-1922024dspt-356309"
+   },
+   {
+    "case": "A deposit agreement or home sale contract lists the price in a foreign currency such as US dollars, and payment is made directly in that currency. This violates foreign exchange regulations, so a court could declare the agreement void if a dispute arises.",
+    "source": "https://thuvienphapluat.vn/banan/ban-an/ban-an-3872019dspt-ngay-29112019-ve-tranh-chap-hop-dong-dat-coc-133374"
+   },
+   {
+    "case": "Instead of signing a transfer agreement right away, the seller gives a representative or intermediary full power of attorney to dispose of the property. They could misuse that authority to sell or mortgage the apartment in violation of the agreement and drag the seller into years of disputes.",
+    "source": "https://vnexpress.net/nguy-co-mat-tai-san-neu-mac-bay-hop-dong-uy-quyen-4962930.html"
+   },
+   {
+    "case": "The parties use two prices, listing a much lower figure in the notarized contract than the actual sale price to reduce personal income tax and registration fees. They end up owing back taxes or facing criminal charges for tax evasion.",
+    "source": "https://vnexpress.net/bi-khoi-to-vi-khai-gia-dat-phu-quoc-thap-hon-20-lan-de-tron-thue-5118915.html"
+   },
+   {
+    "case": "The tenant refuses to move out early or cites clauses in the lease to drag out the dispute, leaving the seller unable to hand over the vacant apartment to the buyer as promised.",
+    "source": "https://thuvienphapluat.vn/banan/ban-an/ban-an-ve-tranh-chap-hop-dong-dat-coc-so-762020dspt-344779"
+   }
+  ]
+ }
+]
