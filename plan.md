@@ -83,7 +83,7 @@ If it does not pass: stop, record why, and tell the owner. Do not lower the bar 
 ## Before going public (the owner decides)
 
 - [ ] Task 4 passes.
-- [ ] Install from the repo into a clean folder and run a real problem.
-- [ ] Scan the git history for real email addresses, keys and personal paths.
+- [x] Install from the repo into a clean folder and run a real problem.
+- [x] Scan the git history for real email addresses, keys and personal paths.
 - [ ] Choose a license.
 - [ ] Decide whether claude.ai needs a different name.
