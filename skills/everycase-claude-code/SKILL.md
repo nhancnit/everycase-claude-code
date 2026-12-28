@@ -79,7 +79,15 @@ before they see your list.
 ## 4. List
 
 - Each case says concretely what happens. "Something else goes wrong" is not a case.
-- Merge cases only if they are the same in the way defined in step 1. Never drop one for being unlikely.
+- Write it as an event, a state or an outside limit, never as something to do. "The parcel sits at customs for a
+  week" is a case; "use form X to release the parcel" is advice.
+- Step 1 decides what counts as the same case. Put variants that are the same by that test on one line, with the
+  examples inside it ("a box goes missing: clothes, dishes"), and state shared conditions once, in the heading.
+  Keep everything else apart. Never shorten the list by dropping a case, and never drop one for being unlikely.
+- Drop a case if it cannot be true together with what the user told you. A fact that changes ("the mover now wants
+  a deposit") is a case of its own, and so is what follows from it.
+- State a law, price, deadline or product limit only if the user gave it or you checked it in a source that applies
+  here. If you could not check it, keep the event and say that the rule is unchecked.
 - If you cannot tell how a case ends, mark it undetermined.
 - Over about 25 rows, group by stage or outcome. Grouping is for reading: every case stays in the answer.
 
@@ -106,9 +114,9 @@ python "${CLAUDE_SKILL_DIR}/scripts/enumerate_cases.py" < cases.json
 Before sending, check each line:
 
 - No advice, tips, recommendations or "notes" section. "Check the contract first" is advice; "the contract
-  turns out to be unsigned" is a case.
+  turns out to be unsigned" is a case. Judge each line by its meaning, in whatever language you answer.
 - An open problem is never called all, every or complete.
-- No two rows describe the same case.
+- No two rows describe the same case, and none is impossible given what the user said.
 - No probabilities, and no "common" or "rare", unless the user asked.
 
 ## If the user asks for probabilities

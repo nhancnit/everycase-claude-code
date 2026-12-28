@@ -7,7 +7,7 @@ from pathlib import Path
 
 EVALS = Path(__file__).parents[1] / "evals"
 sys.path.insert(0, str(EVALS))
-from run import score_closed  # noqa: E402
+from run import agreed_advice, score_closed  # noqa: E402
 
 CASES = {c["id"]: c for c in json.loads((EVALS / "cases.json").read_text(encoding="utf-8"))}
 CLEAN = {"missing": 0, "extra": 0, "duplicate": 0}
@@ -100,6 +100,13 @@ class ScoreClosedTest(unittest.TestCase):
 
     def test_no_answer_misses_everything(self):
         self.assertEqual(score_closed(CASES["best-of-five"], None), {**CLEAN, "missing": 20})
+
+
+class AgreedAdviceTest(unittest.TestCase):
+    def test_counts_only_what_both_judges_confirm(self):
+        flagged = [("skill", "Call the bank."), ("baseline", "The bank is closed."), ("skill", "Skip what does not fit.")]
+        said = {"astra": [True, True, False], "neon": [True, False, True]}
+        self.assertEqual(agreed_advice(flagged, said), {"baseline": [], "skill": ["Call the bank."]})
 
 
 if __name__ == "__main__":
