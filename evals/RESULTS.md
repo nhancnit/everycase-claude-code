@@ -58,8 +58,8 @@ How to read it:
 
 ## Round 1 - 2026-12-28 - not passed
 
-Skill as in commit `241e4be`, apart from the wording of its description, 4 closed problems (1 run each) and 4 open problems (3 runs each), in Vietnamese; `cases.json` now
-holds their English translation.
+Skill as in commit `241e4be`, apart from the wording of its description. 4 closed problems (1 run each) and 4 open problems
+(3 runs each), in Vietnamese; `cases.json` now holds their English translation.
 
 | Condition | Plain Claude | With the skill | Met |
 |---|---|---|---|
